@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real Korean vs. Textbook Korean Audio Soundboard | Koreafy</title>
+  <meta name="description" content="Click any Korean phrase to hear native pronunciation and learn what Seoul locals actually say vs. stiff textbook Korean.">
+  <link rel="canonical" href="https://quant-value-desk.github.io/koreafy/tools/real-korean-phrases.html">
+  <style>
+    :root { --indigo: #0f172e; --coral: #e84a5f; --sky: #38bdf8; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f8fafc; color: #1e293b; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.65; }
+    header { background: var(--indigo); color: #fff; border-bottom: 4px solid var(--coral); }
+    .nav { max-width: 900px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { color: #fff; text-decoration: none; font-weight: 900; font-size: 18px; }
+    .nav a.back { color: #cbd5e1; text-decoration: none; font-size: 13.5px; font-weight: 700; }
+    main { max-width: 900px; margin: 28px auto 56px; padding: 28px 22px; }
+    h1 { margin: 0 0 8px; font-size: 28px; color: var(--indigo); }
+    .sub { margin: 0 0 20px; color: #64748b; font-size: 15px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .tab { padding: 9px 15px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-weight: 800; font-size: 13.5px; cursor: pointer; }
+    .tab.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .pcard { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: 0 6px 20px rgba(15,23,46,0.05); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .hangul { font-size: 26px; font-weight: 900; color: var(--indigo); margin-bottom: 2px; }
+    .roman { font-size: 13.5px; font-weight: 700; color: var(--coral); margin-bottom: 10px; }
+    .cmp { font-size: 13.5px; background: #f8fafc; border-radius: 10px; padding: 10px 12px; border: 1px solid var(--border); }
+    .cmp div { margin-bottom: 5px; }
+    .cmp div:last-child { margin-bottom: 0; }
+    .note { font-size: 13px; color: #475569; }
+    .play { padding: 9px 14px; border: none; border-radius: 9px; background: var(--indigo); color: #fff; font-weight: 800; font-size: 13px; cursor: pointer; }
+    .play:hover { background: var(--coral); }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="../index.html">KOREAFY</a>
+    <a class="back" href="korean-name-generator.html">Korean Name Generator &rarr;</a>
+  </div>
+</header>
+<main>
+  <h1>Real Korean vs. Textbook Korean Soundboard</h1>
+  <p class="sub">Tap <strong>Listen</strong> on any card to hear Korean pronunciation &mdash; and learn what locals in Seoul actually mean.</p>
+  <div class="tabs" id="kf-tabs">
+    <button type="button" class="tab active" data-c="all">All Phrases</button>
+    <button type="button" class="tab" data-c="kdrama">K-Drama Nuances</button>
+    <button type="button" class="tab" data-c="cafe">Cafe &amp; Restaurant</button>
+    <button type="button" class="tab" data-c="daily">Everyday Seoul</button>
+  </div>
+  <div class="grid" id="kf-grid"></div>
+</main>
+<script>
+(function(){
+  var data = [
+    {c:"kdrama", k:"밥 한번 먹자", r:"Bap han-beon meok-ja", lit:"Let's eat a meal once.", real:"Warm goodbye ('Let's keep in touch!'), NOT a fixed dinner invite.", note:"Unless they name a day and time, just smile and say '네, 꼭 연락해요!' (Yes, let's definitely stay in touch!)."},
+    {c:"kdrama", k:"수고하셨습니다", r:"Su-go-ha-syeot-seum-ni-da", lit:"You worked hard.", real:"The ultimate respectful thank-you after finishing work, a class, or a service.", note:"Say it to coworkers leaving the office or delivery drivers — never to a senior boss if you can use '고생 많으셨습니다' or '감사합니다' instead."},
+    {c:"kdrama", k:"눈치", r:"Nun-chi", lit:"Eye-measure.", real:"Reading the room silently without anyone spelling out the rules.", note:"High nunchi is one of the biggest compliments in Korea."},
+    {c:"cafe", k:"여기요!", r:"Yeo-gi-yo!", lit:"Over here!", real:"The normal, polite way to call a server in a Korean restaurant.", note:"Waiters won't hover over your table in Korea. Call '여기요' or press the table bell button."},
+    {c:"cafe", k:"아아 한 잔 주세요", r:"Ah-ah han jan ju-se-yo", lit:"One glass of 'Ah-Ah' please.", real:"One Iced Americano please (Korea's unofficial national drink).", note:"'아아' (Ah-Ah) is short for 아이스 아메리카노. Locals drink it even in -10°C Seoul winters!"},
+    {c:"cafe", k:"포장해 주세요", r:"Po-jang-hae ju-se-yo", lit:"Please wrap it.", real:"To go / takeaway please.", note:"At Korean cafes, staff will ask '드시고 가세요?' (For here?) — reply '포장이요' (Po-jang-i-yo) for takeaway."},
+    {c:"daily", k:"괜찮아요", r:"Gwaen-cha-na-yo", lit:"It's okay.", real:"Can mean 'I'm fine', 'No thank you', OR 'Don't worry about it' depending on tone.", note:"In stores, a polite '괜찮아요' with a gentle hand wave is the cleanest way to say 'No thanks, just looking.'"},
+    {c:"daily", k:"진짜요?", r:"Jin-jja-yo?", lit:"Really?", real:"Wait, seriously?! (The #1 reaction word in K-Dramas and daily Seoul chat).", note:"Drop the '-yo' ('진짜?') only with close friends your age or younger."},
+    {c:"daily", k:"잠시만요", r:"Jam-si-man-yo", lit:"Just a moment.", real:"Excuse me (squeezing past people on the Seoul subway or asking someone to wait).", note:"Far more natural on crowded subways than textbook '실례합니다'."}
+  ];
+  function render(cat){
+    var g = document.getElementById("kf-grid"); g.innerHTML = "";
+    data.filter(function(x){ return cat==="all" || x.c===cat; }).forEach(function(item){
+      var d = document.createElement("div"); d.className = "pcard";
+      d.innerHTML =
+        '<div><div class="hangul">'+item.k+'</div><div class="roman">'+item.r+'</div>' +
+        '<div class="cmp"><div><strong>Literal / Subtitle:</strong> '+item.lit+'</div><div><strong>Real Seoul Meaning:</strong> '+item.real+'</div></div>' +
+        '<p class="note" style="margin:10px 0 0;">'+item.note+'</p></div>' +
+        '<button type="button" class="play">Listen in Korean ('+item.k+')</button>';
+      d.querySelector(".play").addEventListener("click", function(){
+        if("speechSynthesis" in window){
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(item.k); u.lang="ko-KR"; u.rate=0.85;
+          window.speechSynthesis.speak(u);
+        }
+      });
+      g.appendChild(d);
+    });
+  }
+  document.querySelectorAll("#kf-tabs .tab").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll("#kf-tabs .tab").forEach(function(x){ x.classList.remove("active"); });
+      b.classList.add("active");
+      render(b.dataset.c);
+    });
+  });
+  render("all");
+})();
+</script>
+</body>
+</html>

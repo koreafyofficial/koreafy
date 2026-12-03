@@ -1,0 +1,7 @@
+shorts/*.mp4
+shorts/prev_*.png
+shorts/_tmp*
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

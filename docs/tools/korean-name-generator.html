@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authentic Korean Name Generator &amp; Pronunciation Card | Koreafy</title>
+  <meta name="description" content="Get a real, natural Korean name locals actually use in Seoul — with Hangul, Hanja meaning, native Korean audio pronunciation, and shareable link.">
+  <link rel="canonical" href="https://quant-value-desk.github.io/koreafy/tools/korean-name-generator.html">
+  <style>
+    :root { --indigo: #0f172e; --coral: #e84a5f; --sky: #38bdf8; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f8fafc; color: #1e293b; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.65; }
+    header { background: var(--indigo); color: #fff; border-bottom: 4px solid var(--coral); }
+    .nav { max-width: 820px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { color: #fff; text-decoration: none; font-weight: 900; font-size: 18px; }
+    .nav a.back { color: #cbd5e1; text-decoration: none; font-size: 13.5px; font-weight: 700; }
+    main { max-width: 780px; margin: 28px auto 56px; padding: 28px 24px; background: #fff; border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 10px 30px rgba(15,23,46,0.06); }
+    h1 { margin: 0 0 8px; font-size: 27px; color: var(--indigo); }
+    .sub { margin: 0 0 20px; color: #64748b; font-size: 14.5px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 12.5px; font-weight: 800; color: #334155; }
+    input, select { width: 100%; margin-top: 5px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14.5px; background: #fff; }
+    .go-btn { width: 100%; padding: 13px; border: none; border-radius: 10px; background: var(--coral); color: #fff; font-size: 15.5px; font-weight: 800; cursor: pointer; }
+    .card { margin-top: 22px; padding: 26px 22px; border-radius: 16px; background: linear-gradient(135deg, #0a1022, #162347); color: #fff; text-align: center; border: 2px solid var(--sky); }
+    .hangul { font-size: 56px; font-weight: 900; letter-spacing: 6px; margin: 4px 0; color: #fff; }
+    .roman { font-size: 22px; font-weight: 800; color: var(--sky); margin-bottom: 10px; }
+    .meaning { font-size: 15px; color: #e2e8f0; max-width: 560px; margin: 0 auto 16px; }
+    .meta-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; font-size: 12.5px; }
+    .chip { background: rgba(255,255,255,0.1); padding: 5px 12px; border-radius: 999px; color: #f8fafc; font-weight: 700; }
+    .acts { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .abtn { padding: 10px 16px; border-radius: 9px; font-size: 13.5px; font-weight: 800; cursor: pointer; border: none; }
+    .abtn.speak { background: var(--coral); color: #fff; }
+    .abtn.copy { background: #fff; color: var(--indigo); }
+    .abtn.reroll { background: #1e293b; color: #cbd5e1; border: 1px solid #475569; }
+    .toast { margin-top: 10px; font-size: 13px; font-weight: 700; color: #38bdf8; min-height: 20px; }
+    .tip { margin-top: 24px; padding: 16px 18px; background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--coral); border-radius: 10px; font-size: 14px; }
+    .amz-strip { margin-top: 22px; padding: 16px 18px; background: #0f172e; color: #fff; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .amz-btn { padding: 9px 14px; background: #f59e0b; color: #0f172a; font-weight: 800; font-size: 13px; border-radius: 8px; text-decoration: none; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="../index.html">KOREAFY</a>
+    <a class="back" href="real-korean-phrases.html">Real Korean Soundboard &rarr;</a>
+  </div>
+</header>
+<main>
+  <h1>Authentic Korean Name Generator</h1>
+  <p class="sub">No awkward literal translations. Get a real Korean name that Seoul locals actually use, matched to your English name's sound and vibe.</p>
+
+  <div class="grid">
+    <label>Your First Name (English)<input id="kn-in" type="text" value="Alex" placeholder="e.g., Emma, Daniel, Chloe"></label>
+    <label>Style / Gender
+      <select id="kn-gen">
+        <option value="neutral" selected>Gender-Neutral (Modern Seoul)</option>
+        <option value="female">Feminine</option>
+        <option value="male">Masculine</option>
+      </select>
+    </label>
+    <label>Name Vibe
+      <select id="kn-vibe">
+        <option value="modern" selected>Trendy Seoul Local</option>
+        <option value="kdrama">Classic K-Drama Lead</option>
+        <option value="poetic">Nature &amp; Poetic</option>
+      </select>
+    </label>
+  </div>
+  <button type="button" class="go-btn" id="kn-go">Generate My Korean Name</button>
+
+  <div class="card" id="kn-card">
+    <div style="font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#f5c24e;">Your Koreafy Name Card</div>
+    <div class="hangul" id="kn-hangul">김지우</div>
+    <div class="roman" id="kn-roman">Kim Ji-woo</div>
+    <div class="meaning" id="kn-meaning"></div>
+    <div class="meta-row">
+      <span class="chip" id="kn-phonetic">Pronounced: KEEM JEE-OO</span>
+      <span class="chip" id="kn-surname">Surname: Kim (김 · Gold / Most iconic Korean family name)</span>
+    </div>
+    <div class="acts">
+      <button type="button" class="abtn speak" id="kn-speak">Listen in Korean</button>
+      <button type="button" class="abtn copy" id="kn-copy">Copy Name Card</button>
+      <button type="button" class="abtn reroll" id="kn-reroll">Try Another Match</button>
+    </div>
+    <div class="toast" id="kn-toast"></div>
+  </div>
+
+  <div class="tip">
+    <strong>Cultural Note (Why Order Matters):</strong> In Korea, the <strong>family name comes first</strong> (e.g., <em>Kim</em> Ji-woo). Friends call you by your two-syllable given name (<em>Ji-woo-ya!</em>), while coworkers add <em>-ssi</em> (<em>Ji-woo-ssi</em>) for polite respect.
+  </div>
+
+  <div class="amz-strip">
+    <div>
+      <div style="font-weight:800;font-size:14.5px;">Want to read &amp; write your Korean name in Hangul in 1 hour?</div>
+      <div style="font-size:12px;color:#cbd5e1;"><em>As an Amazon Associate, I earn from qualifying purchases.</em></div>
+    </div>
+    <a class="amz-btn" href="https://www.amazon.com/s?k=Talk+To+Me+In+Korean+Hangeul+Master&tag=quantvaluedes-20" target="_blank" rel="noopener sponsored">Check Hangul Master Book &rarr;</a>
+  </div>
+</main>
+<script>
+(function(){
+  var surnames = [
+    {k:"김", r:"Kim", note:"Gold — Korea's most iconic surname"},
+    {k:"이", r:"Lee", note:"Plum tree — royal Joseon lineage"},
+    {k:"박", r:"Park", note:"Bright & radiant — timeless Korean classic"},
+    {k:"최", r:"Choi", note:"Lofty mountain peak — bold & dignified"},
+    {k:"정", r:"Jung", note:"Warm & righteous — very popular in Seoul"},
+    {k:"한", r:"Han", note:"Great & vast — poetic modern favorite"},
+    {k:"윤", r:"Yoon", note:"Allow & shine — sleek K-Drama classic"}
+  ];
+  var pool = {
+    neutral: {
+      modern: [
+        {k:"지우", r:"Ji-woo", ph:"JEE-OO", m:"Wisdom (지) + Universe/Blessing (우) — effortlessly cool unisex Seoul favorite."},
+        {k:"지안", r:"Ji-an", ph:"JEE-AHN", m:"Wisdom (지) + Peace (안) — calm, sharp, and wildly popular in modern Korea."},
+        {k:"유진", r:"Yu-jin", ph:"YOO-JEEN", m:"Abundant (유) + Genuine/Precious (진) — friendly, warm, and universally loved."},
+        {k:"시우", r:"Si-woo", ph:"SHEE-OO", m:"Beginning (시) + Divine Rain/Protection (우) — bright and artistic."},
+        {k:"하진", r:"Ha-jin", ph:"HAH-JEEN", m:"Summer/Grand (하) + Truth/Treasure (진) — fresh and approachable."}
+      ],
+      kdrama: [
+        {k:"재현", r:"Jae-hyun", ph:"JEH-HYUHN", m:"Talent (재) + Virtue (현) — refined, charismatic K-Drama energy."},
+        {k:"서진", r:"Seo-jin", ph:"SUH-JEEN", m:"Auspicious (서) + Precious (진) — poised and memorable."},
+        {k:"연우", r:"Yeon-woo", ph:"YUHN-OO", m:"Graceful (연) + Blessing (우) — soft yet deeply dignified."}
+      ],
+      poetic: [
+        {k:"하늘", r:"Ha-neul", ph:"HAH-NEUL", m:"Pure Korean word for 'Sky' — open-hearted, free-spirited, and poetic."},
+        {k:"겨울", r:"Gyeo-ul", ph:"GYUH-OOL", m:"Pure Korean word for 'Winter' — crisp, calm, and unforgettable."},
+        {k:"이슬", r:"I-seul", ph:"EE-SEUL", m:"Pure Korean word for 'Morning Dew' — clear and gentle."}
+      ]
+    },
+    female: {
+      modern: [
+        {k:"서연", r:"Seo-yeon", ph:"SUH-YUHN", m:"Auspicious (서) + Graceful (연) — one of Seoul's most beloved modern names."},
+        {k:"하윤", r:"Ha-yun", ph:"HAH-YOON", m:"Sunlight/Summer (하) + Radiant (윤) — warm, bright, and joyful."},
+        {k:"지민", r:"Ji-min", ph:"JEE-MEEN", m:"Wisdom (지) + Quick-witted (민) — charming, smart, and timeless."},
+        {k:"수아", r:"Su-ah", ph:"SOO-AH", m:"Excellence (수) + Elegance (아) — crisp, modern, and effortless to pronounce."}
+      ],
+      kdrama: [
+        {k:"채원", r:"Chae-won", ph:"CHEH-WUHN", m:"Vibrant Color (채) + Origin (원) — iconic heroine aura."},
+        {k:"소희", r:"So-hee", ph:"SOH-HEE", m:"Pure (소) + Joy (희) — classic, warm, and cinematic."},
+        {k:"혜진", r:"Hye-jin", ph:"HYEH-JEEN", m:"Graceful Wisdom (혜) + Precious (진) — kind and intelligent."}
+      ],
+      poetic: [
+        {k:"봄", r:"Bom", ph:"BOHM", m:"Pure Korean word for 'Spring' — fresh new beginnings."},
+        {k:"윤슬", r:"Yun-seul", ph:"YOON-SEUL", m:"Pure Korean word for sunlight sparkling on water — breathtakingly poetic."},
+        {k:"다솜", r:"Da-som", ph:"DAH-SOHM", m:"Old pure Korean word for 'Deep Love' — rare and lyrical."}
+      ]
+    },
+    male: {
+      modern: [
+        {k:"서준", r:"Seo-jun", ph:"SUH-JOON", m:"Auspicious (서) + Talented/Handsome (준) — #1 trendy modern Korean name."},
+        {k:"민준", r:"Min-jun", ph:"MEEN-JOON", m:"Clever (민) + Outstanding (준) — dependable, smart, and friendly."},
+        {k:"도윤", r:"Do-yun", ph:"DOH-YOON", m:"Path/Principle (도) + Shining (윤) — calm, grounded, and modern."},
+        {k:"지호", r:"Ji-ho", ph:"JEE-HOH", m:"Wisdom (지) + Vast/Heroic (호) — confident and warm."}
+      ],
+      kdrama: [
+        {k:"현우", r:"Hyun-woo", ph:"HYUHN-OO", m:"Wise/Virtuous (현) + House/Protection (우) — classic K-Drama lead name."},
+        {k:"태현", r:"Tae-hyun", ph:"TEH-HYUHN", m:"Great/Peaceful (태) + Noble (현) — strong and composed."},
+        {k:"준호", r:"Jun-ho", ph:"JOON-HOH", m:"Talented (준) + Grand (호) — timeless and charismatic."}
+      ],
+      poetic: [
+        {k:"바다", r:"Ba-da", ph:"BAH-DAH", m:"Pure Korean word for 'Ocean' — deep, calm, and adventurous."},
+        {k:"마루", r:"Ma-ru", ph:"MAH-ROO", m:"Pure Korean word for 'Mountain Crest / Sky Peak' — bold and rare."},
+        {k:"가온", r:"Ga-on", ph:"GAH-OHN", m:"Pure Korean word for 'Center of the World' — warm leadership energy."}
+      ]
+    }
+  };
+
+  var offset = 0, currentFull = "김지우", currentCopy = "";
+  function hashStr(s){
+    var h = 0;
+    for(var i=0;i<s.length;i++){ h = ((h<<5)-h) + s.charCodeAt(i); h |= 0; }
+    return Math.abs(h);
+  }
+  function render(){
+    var raw = (document.getElementById("kn-in").value || "Friend").trim();
+    var gen = document.getElementById("kn-gen").value;
+    var vibe = document.getElementById("kn-vibe").value;
+    var list = pool[gen][vibe];
+    var h = hashStr(raw.toLowerCase()) + offset;
+    var sn = surnames[h % surnames.length];
+    var gn = list[h % list.length];
+    currentFull = sn.k + gn.k;
+    document.getElementById("kn-hangul").textContent = currentFull;
+    document.getElementById("kn-roman").textContent = sn.r + " " + gn.r + " (for " + raw + ")";
+    document.getElementById("kn-meaning").textContent = gn.m;
+    document.getElementById("kn-phonetic").textContent = "Pronounced: " + sn.r.toUpperCase() + " " + gn.ph;
+    document.getElementById("kn-surname").textContent = "Surname: " + sn.r + " (" + sn.k + " · " + sn.note + ")";
+    currentCopy = "My Koreafy Korean Name for " + raw + ": " + currentFull + " (" + sn.r + " " + gn.r + ") — " + gn.m + " | Try yours free: https://quant-value-desk.github.io/koreafy/tools/korean-name-generator.html";
+  }
+  document.getElementById("kn-go").addEventListener("click", function(){ offset = 0; render(); });
+  document.getElementById("kn-reroll").addEventListener("click", function(){ offset++; render(); });
+  document.getElementById("kn-in").addEventListener("input", function(){ offset = 0; render(); });
+  document.getElementById("kn-gen").addEventListener("change", function(){ offset = 0; render(); });
+  document.getElementById("kn-vibe").addEventListener("change", function(){ offset = 0; render(); });
+  document.getElementById("kn-speak").addEventListener("click", function(){
+    if("speechSynthesis" in window){
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(currentFull);
+      u.lang = "ko-KR"; u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+      document.getElementById("kn-toast").textContent = "Playing Korean pronunciation for " + currentFull + "...";
+    } else {
+      document.getElementById("kn-toast").textContent = "Audio playback is not supported in this browser.";
+    }
+  });
+  document.getElementById("kn-copy").addEventListener("click", function(){
+    if(navigator.clipboard) navigator.clipboard.writeText(currentCopy);
+    document.getElementById("kn-toast").textContent = "Copied your Korean name card! Paste it anywhere.";
+  });
+  render();
+})();
+</script>
+</body>
+</html>
