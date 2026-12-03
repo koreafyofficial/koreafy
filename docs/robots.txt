@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://quant-value-desk.github.io/koreafy/sitemap.xml
+Sitemap: https://koreafyofficial.github.io/koreafy/sitemap.xml
